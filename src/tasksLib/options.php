@@ -4,8 +4,6 @@ namespace Finnern\maintainWebsite\src\tasksLib;
 
 // use DateTime;
 
-use Exception;
-
 
 /*================================================================================
 Class options
@@ -34,7 +32,7 @@ class options
 
             $this->options = $options;
         }
-        catch (Exception $e)
+        catch (\Exception $e)
         {
             echo '!!! Error: Exception: ' . $e->getMessage() . PHP_EOL;
             $hasError = -101;
@@ -78,7 +76,7 @@ class options
         return ($value);
     }
 
-    public function getOption(string $name = '', bool $isIgnoreCase = false): option
+    public function getOption(string $name = '', bool $isIgnoreCase = false): string
     {
         $foundOption = null;
         $isFound     = false;
@@ -150,7 +148,7 @@ class options
             if (!is_file($optionsFile))
             {
                 // not working $realPath = realpath($taskFile);
-                throw new Exception('Options file not found: "' . $optionsFile . '"');
+                throw new \Exception('Options file not found: "' . $optionsFile . '"');
             }
 
             $content = file_get_contents($optionsFile); //Get the file
@@ -159,7 +157,7 @@ class options
             $this->extractOptionsFromLines($lines);
 
         }
-        catch (Exception $e)
+        catch (\Exception $e)
         {
             echo '!!! Error: Exception: ' . $e->getMessage() . PHP_EOL;
             $hasError = -101;
@@ -272,7 +270,7 @@ class options
                 $this->addOption($option);
             }
         }
-        catch (Exception $e)
+        catch (\Exception $e)
         {
             echo '!!! Error: Exception: ' . $e->getMessage() . PHP_EOL;
             $hasError = -101;

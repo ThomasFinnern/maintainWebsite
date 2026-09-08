@@ -2,7 +2,6 @@
 
 namespace Finnern\maintainWebsite\src\git_tasks;
 
-use Exception;
 use Finnern\maintainWebsite\src\tasksLib\executeTasksInterface;
 use Finnern\maintainWebsite\src\tasksLib\option;
 use Finnern\maintainWebsite\src\tasksLib\task;
@@ -39,7 +38,7 @@ class git_checkout extends baseGitTask implements executeTasksInterface
             parent::__construct();
 
         }
-        catch (Exception $e)
+        catch (\Exception $e)
         {
             echo '!!! Error: Exception: ' . $e->getMessage() . PHP_EOL;
         }
@@ -156,7 +155,7 @@ class git_checkout extends baseGitTask implements executeTasksInterface
 
         $OutTxt .= parent::text();
 
-        $OutTxt .= $ident . "baseUrl: '" . $this->baseUrl . "'" . PHP_EOL;
+//        $OutTxt .= $ident . "baseUrl: '" . $this->baseUrl . "'" . PHP_EOL;
 
         return $OutTxt;
     }

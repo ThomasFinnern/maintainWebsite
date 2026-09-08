@@ -3,7 +3,6 @@
 namespace Finnern\maintainWebsite\src\git_tasks;
 
 use AllowDynamicProperties;
-use Exception;
 //use Finnern\maintainWebsite\src\lib\dirs;
 use Finnern\maintainWebsite\src\tasksLib\baseExecuteTasks;
 use Finnern\maintainWebsite\src\tasksLib\option;
@@ -68,6 +67,9 @@ class baseGitTask extends baseExecuteTasks
     /*--------------------------------------------------------------------
     construction
     --------------------------------------------------------------------*/
+    private string $webFolder;
+    private string $branch;
+    private string $filePathName;
 
     public function __construct()
     {
@@ -81,7 +83,7 @@ class baseGitTask extends baseExecuteTasks
             // $this->params = new \stdClass();
 
         }
-        catch (Exception $e)
+        catch (\Exception $e)
         {
             echo '!!! Error: Exception: ' . $e->getMessage() . PHP_EOL;
         }
